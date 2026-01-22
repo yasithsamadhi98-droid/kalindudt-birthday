@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kalindu Sir Birthday Surprise</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:radial-gradient(circle at top,#0b0b1f,#000);
+    animation:backgroundShift 20s linear infinite alternate;
+    color:#fff;
+    transition: background 1s;
+}
+
+/* STEPS */
+.step{
+    display:none;
+    text-align:center;
+    animation:fade 1s ease;
+}
+.step.active{
+    display:block;
+    animation:fade 1s ease;
+}
+
+/* BUTTON */
+button{
+    padding:14px 36px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff008c,#7a00ff);
+    color:#fff;
+    cursor:pointer;
+    box-shadow:0 0 30px rgba(255,0,150,0.7);
+    transition:0.3s;
+    animation:buttonGlow 2s infinite;
+}
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 60px rgba(255,0,150,1);
+}
+
+/* INPUT */
+input{
+    margin-top:20px;
+    padding:12px;
+    width:220px;
+    border-radius:10px;
+    border:none;
+    text-align:center;
+    font-size:16px;
+}
+
+/* POPUP */
+.popup{
+    background:#0d0d1f;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 50px rgba(255,0,180,0.6);
+    animation:popupZoom 1s ease;
+}
+.popup h2{
+    color:#ff5ad6;
+}
+
+/* COUNTDOWN */
+.countdown{
+    font-size:120px;
+    font-weight:600;
+    color:#ff4fd8;
+    text-shadow:0 0 40px rgba(255,0,200,0.8);
+    animation:pulse 1s infinite;
+}
+
+/* FINAL SECTION */
+.final{
+    position:relative;
+}
+
+.final h1{
+    margin-bottom:20px;
+    animation:fadeDown 2s ease;
+}
+
+/* PHOTO */
+.photo{
+    width:260px;
+    border-radius:20px;
+    position:relative;
+    z-index:5;
+    box-shadow:0 0 50px rgba(255,0,200,0.7);
+    animation:photoFloat 4s ease-in-out infinite alternate;
+}
+
+/* FLOATING TEXT */
+.floating-text{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    font-weight:600;
+    white-space:nowrap;
+    animation:floatText 8s linear infinite;
+    z-index:2;
+}
+
+/* ICT EXPERT */
+.expert{
+    bottom:-60px;
+    font-size:34px;
+    color:#ff4fd8;
+    text-shadow:0 0 25px rgba(255,0,200,0.9);
+}
+
+/* WISHED BY */
+.wished{
+    bottom:-120px;
+    font-size:22px;
+    opacity:0.9;
+}
+
+/* BALLOONS */
+.balloons span{
+    position:absolute;
+    bottom:-80px;
+    font-size:32px;
+    animation:balloonFloat 8s linear infinite;
+    z-index:1;
+    transform-origin:bottom center;
+}
+
+/* LOGIN FAIL ANIMATION */
+.fail{
+    color:#ff0000;
+    font-weight:700;
+    font-size:22px;
+    margin-top:15px;
+    opacity:0;
+    animation-fill-mode:forwards;
+}
+
+/* FAIL KEYFRAMES */
+@keyframes failAnim{
+    0%{opacity:0; transform:translateX(0);}
+    10%{opacity:1; transform:translateX(-10px);}
+    20%{transform:translateX(10px);}
+    30%{transform:translateX(-10px);}
+    40%{transform:translateX(10px);}
+    50%{transform:translateX(-5px);}
+    60%{transform:translateX(5px);}
+    70%{transform:translateX(-2px);}
+    80%{transform:translateX(2px);}
+    90%{opacity:1; transform:translateX(0);}
+    100%{opacity:0;}
+}
+
+/* ANIMATIONS */
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1;}
+}
+@keyframes zoom{
+    from{transform:scale(0.4); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+@keyframes backgroundShift{
+    0%{background:radial-gradient(circle at top,#0b0b1f,#000);}
+    50%{background:radial-gradient(circle at top,#1a0a3f,#12001a);}
+    100%{background:radial-gradient(circle at top,#0b0b1f,#000);}
+}
+@keyframes buttonGlow{
+    0%,100%{box-shadow:0 0 30px rgba(255,0,150,0.7);}
+    50%{box-shadow:0 0 50px rgba(255,0,150,1);}
+}
+@keyframes popupZoom{
+    0%{transform:scale(0.5); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+}
+@keyframes photoFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+@keyframes floatText{
+    0%{transform:translate(-50%,0); opacity:0;}
+    10%{opacity:1;}
+    90%{opacity:1;}
+    100%{transform:translate(-50%,-120vh); opacity:0;}
+}
+@keyframes balloonFloat{
+    0%{transform:translateY(0) rotate(0deg);}
+    25%{transform:rotate(10deg);}
+    50%{transform:translateY(-120vh) rotate(-10deg);}
+    75%{transform:rotate(5deg);}
+    100%{transform:translateY(0) rotate(0deg);}
+}
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-30px);}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="step active" id="s1">
+    <button onclick="go(1,2)">Enter 🎉</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="s2">
+    <h2>Enter Birth Year</h2>
+    <input type="number" id="year">
+    <div id="failYear" class="fail">Login Fail</div>
+    <br><br>
+    <button onclick="checkYear()">Next</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+    <h2>Enter Birth Month</h2>
+    <input type="number" id="month">
+    <div id="failMonth" class="fail">Login Fail</div>
+    <br><br>
+    <button onclick="checkMonth()">Next</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="s4">
+    <h2>Enter Birth Day</h2>
+    <input type="number" id="day">
+    <div id="failDay" class="fail">Login Fail</div>
+    <br><br>
+    <button onclick="checkDay()">Submit</button>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="step" id="count">
+    <div class="countdown" id="num">5</div>
+</div>
+
+<!-- POPUP -->
+<div class="step" id="popup">
+    <div class="popup">
+        <h2>🎉 Congratulations 🎉</h2>
+        <p>
+            You are warmly welcomed to<br><br>
+            <b>Yazii's Birthday Greetings Website</b><br>
+            <b>ICT KALINDU SIR</b>
+        </p>
+        <br>
+        <button onclick="goFinal()">OK</button>
+    </div>
+</div>
+
+<!-- FINAL -->
+<div class="step final" id="final">
+    <h1>🎂 Happy Birthday Kalindu Sir 🎂</h1>
+
+    <div class="floating-text expert">ICT EXPERT</div>
+    <div class="floating-text wished">Wished By Yazii</div>
+
+    <img src="photo.jpeg" class="photo">
+
+    <div class="balloons">
+        <span style="left:10%">🎈</span>
+        <span style="left:25%">🎈</span>
+        <span style="left:40%">🎈</span>
+        <span style="left:55%">🎈</span>
+        <span style="left:70%">🎈</span>
+        <span style="left:85%">🎈</span>
+    </div>
+</div>
+
+<audio id="song" src="birthday.mp3"></audio>
+
+<script>
+function go(a,b){
+    document.getElementById("s"+a).classList.remove("active");
+    document.getElementById("s"+b).classList.add("active");
+}
+
+// Show fail animation
+function showFail(id){
+    const el = document.getElementById(id);
+    el.style.animation = "none"; // reset animation
+    el.offsetHeight; // trigger reflow
+    el.style.animation = "failAnim 1.5s ease forwards";
+}
+
+// Check Year
+function checkYear(){
+    const y = parseInt(document.getElementById("year").value);
+    if(y === 1997){
+        go(2,3);
+    } else{
+        showFail("failYear");
+    }
+}
+
+// Check Month
+function checkMonth(){
+    const m = parseInt(document.getElementById("month").value);
+    if(m === 1){
+        go(3,4);
+    } else{
+        showFail("failMonth");
+    }
+}
+
+// Check Day
+function checkDay(){
+    const d = parseInt(document.getElementById("day").value);
+    if(d === 24){
+        startCountdown();
+    } else{
+        showFail("failDay");
+    }
+}
+
+function startCountdown(){
+    document.getElementById("s4").classList.remove("active");
+    document.getElementById("count").classList.add("active");
+
+    let n = 5;
+    let el = document.getElementById("num");
+    let song = document.getElementById("song");
+    song.play();
+
+    let timer = setInterval(()=>{
+        n--;
+        el.innerText = n;
+        if(n === 0){
+            clearInterval(timer);
+            document.getElementById("count").classList.remove("active");
+            document.getElementById("popup").classList.add("active");
+        }
+    },1000);
+}
+
+function goFinal(){
+    document.getElementById("popup").classList.remove("active");
+    document.getElementById("final").classList.add("active");
+}
+</script>
+
+</body>
+</html>
